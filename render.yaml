@@ -1,0 +1,41 @@
+databases:
+  - name: minishop-db
+    databaseName: minishop
+    user: minishop
+    plan: free
+    region: singapore
+
+services:
+  - type: web
+    name: minishop-ecommerce
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    envVars:
+      - key: DB_HOST
+        fromDatabase:
+          name: minishop-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: minishop-db
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: minishop-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: minishop-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: minishop-db
+          property: password
+      - key: JPA_DDL_AUTO
+        value: update
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
