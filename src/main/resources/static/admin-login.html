@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101827">
+    <title>Admin sign in · MiniShop</title>
+    <style>
+        :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f3f6fa;font-synthesis:none}
+        @keyframes login-arrive{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+        .shell{animation:login-arrive .55s cubic-bezier(.2,.75,.25,1) both}.visual:before{animation:orbit 18s linear infinite}.visual:after{animation:orbit 24s linear infinite reverse}
+        @keyframes orbit{to{transform:rotate(360deg)}}body.leaving .shell{opacity:0;transform:translateY(-8px) scale(.99);transition:opacity .22s ease,transform .22s ease}
+        *{box-sizing:border-box}body{min-height:100vh;margin:0;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 85% 10%,#d9e7fb 0,transparent 35%),#f4f6fa}
+        .shell{width:min(100%,960px);min-height:580px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid #e1e7ef;border-radius:28px;background:white;box-shadow:0 28px 90px #15243b1a}
+        .visual{position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:42px;color:white;background:linear-gradient(145deg,#101827,#1d3e69 68%,#28618c)}
+        .visual:before,.visual:after{position:absolute;content:"";border:1px solid #ffffff20;border-radius:50%;pointer-events:none}.visual:before{width:390px;height:390px;right:-185px;top:62px}.visual:after{width:275px;height:275px;right:-125px;top:120px}
+        .brand{position:relative;z-index:1;color:white;text-decoration:none;font-size:20px;font-weight:850;letter-spacing:-.7px}.brand span{color:#9bd8f0}.visual-copy{position:relative;z-index:1;max-width:360px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#a9dff2;font-weight:800}.visual h1{margin:14px 0;font-size:clamp(34px,4vw,48px);line-height:1.08;letter-spacing:-1.8px}.visual p{max-width:340px;color:#d2e3f1;line-height:1.7}.visual-foot{position:relative;z-index:1;color:#bed1e2;font-size:12px}
+        .form-side{display:flex;align-items:center;justify-content:center;padding:48px}.form-wrap{width:min(100%,360px)}.tag{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:99px;background:#eaf5fb;color:#236185;font-size:12px;font-weight:750}.tag:before{content:"";width:7px;height:7px;border-radius:50%;background:#2380a8}.form-wrap h2{margin:22px 0 5px;font-size:29px;letter-spacing:-1px}.intro{margin:0 0 26px;color:#747e8e;font-size:14px}.field{display:grid;gap:7px;margin:16px 0}.field label{font-size:13px;font-weight:700}.field input{width:100%;height:48px;padding:0 13px;border:1px solid #dce2eb;border-radius:10px;background:#fff;color:#172033;font:inherit;outline:none;transition:border-color .15s,box-shadow .15s}.field input:focus{border-color:#2878a5;box-shadow:0 0 0 4px #2878a51a}.password-wrap{position:relative}.password-wrap input{padding-right:68px}.show{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:none;color:#28688a;font-size:12px;font-weight:700;cursor:pointer}.submit{width:100%;height:49px;margin-top:8px;border:0;border-radius:10px;background:linear-gradient(100deg,#17476e,#247da1);color:#fff;font:inherit;font-weight:750;cursor:pointer;box-shadow:0 8px 18px #235b7d2b}.submit:hover{filter:brightness(1.06)}.submit:disabled{opacity:.65;cursor:wait}.message{min-height:21px;margin:12px 0 0;color:#b42335;font-size:13px}.message.success{color:#13734a}.links{display:grid;gap:12px;margin-top:19px;text-align:center;color:#747e8e;font-size:13px}.links a{color:#23698e;font-weight:700;text-decoration:none}.links a:hover{text-decoration:underline}.divider{height:1px;background:#edf0f4;margin:5px 0}
+        @media(max-width:720px){body{padding:14px}.shell{max-width:480px;min-height:0;grid-template-columns:1fr;border-radius:22px}.visual{min-height:220px;padding:26px 28px}.visual-copy{margin-top:28px}.visual h1{font-size:32px}.visual p{margin-bottom:0}.visual-foot{display:none}.form-side{padding:32px 28px 36px}}
+        @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+    </style>
+</head>
+<body>
+<main class="shell">
+    <section class="visual" aria-label="MiniShop administration">
+        <a class="brand" href="/">Mini<span>Shop</span></a>
+        <div class="visual-copy"><div class="eyebrow">Store operations</div><h1>Your shop, all in one place.</h1><p>Manage products, keep track of orders, and get a clear view of your store.</p></div>
+        <div class="visual-foot">Administrator access is limited to authorized accounts.</div>
+    </section>
+    <section class="form-side">
+        <form class="form-wrap" id="loginForm">
+            <span class="tag">Administrator portal</span>
+            <h2>Admin sign in</h2>
+            <p class="intro">Use your administrator account to continue.</p>
+            <div class="field"><label for="email">Work email</label><input id="email" type="email" autocomplete="username" placeholder="admin@example.com" required maxlength="254"></div>
+            <div class="field"><label for="password">Password</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Your password" required><button class="show" type="button" onclick="togglePassword()">Show</button></div></div>
+            <button class="submit" id="submit" type="submit">Sign in to admin</button>
+            <p class="message" id="message" role="status" aria-live="polite"></p>
+            <div class="links"><span>Shopping at MiniShop? <a href="/user/login">Customer sign in</a></span><div class="divider"></div><span>Already an administrator? <a href="/admin/register">Register another admin</a></span><div class="divider"></div><a href="/">← Back to storefront</a></div>
+        </form>
+    </section>
+</main>
+<script>
+function togglePassword(){const input=document.getElementById('password');const visible=input.type==='password';input.type=visible?'text':'password';document.querySelector('.show').textContent=visible?'Hide':'Show'}
+if(new URLSearchParams(location.search).has('registration'))document.getElementById('message').textContent='Administrator registration is restricted. Sign in with an existing admin account first.';
+document.getElementById('loginForm').addEventListener('submit',async event=>{event.preventDefault();const button=document.getElementById('submit'),message=document.getElementById('message');button.disabled=true;button.textContent='Signing in…';message.textContent='';message.classList.remove('success');try{const response=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value,portal:'ADMIN'})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.detail||data.message||'Could not sign in. Check your account details.');message.textContent='Signed in. Opening store management…';message.classList.add('success');location.href='/admin/dashboard'}catch(error){message.textContent=error.message;button.disabled=false;button.textContent='Sign in to admin'}});
+</script>
+</body>
+</html>

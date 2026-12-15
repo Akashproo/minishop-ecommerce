@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#6d28d9">
+    <title>Create your account · MiniShop</title>
+    <style>
+        :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#211b35;background:#f7f5fc;font-synthesis:none}
+        *{box-sizing:border-box}body{min-height:100vh;margin:0;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 15% 10%,#e9ddff 0,transparent 35%),#f7f5fc}.shell{width:min(100%,900px);min-height:560px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid #e8e4f0;border-radius:26px;background:#fff;box-shadow:0 28px 90px #21183b1a}.visual{display:flex;flex-direction:column;justify-content:space-between;padding:40px;color:#fff;background:linear-gradient(145deg,#211744,#5534a1 65%,#8a5be8)}.brand{color:#fff;text-decoration:none;font-size:21px;font-weight:850}.brand span{color:#d9c8ff}.visual h1{font-size:clamp(32px,4vw,46px);line-height:1.08;letter-spacing:-1.5px}.visual p{color:#e8ddff;line-height:1.7}.form{align-self:center;padding:44px;width:100%}.tag{color:#6942bd;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}.form h2{margin:15px 0 6px;font-size:29px}.intro{margin:0 0 24px;color:#777487;font-size:14px}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:13px;font-weight:700}.field input{height:47px;padding:0 13px;border:1px solid #dedbe8;border-radius:10px;font:inherit;outline:none}.field input:focus{border-color:#8057d6;box-shadow:0 0 0 4px #8057d61a}.submit{width:100%;height:49px;margin-top:7px;border:0;border-radius:10px;background:linear-gradient(100deg,#633db0,#8857da);color:#fff;font:inherit;font-weight:750;cursor:pointer}.submit:disabled{opacity:.65}.message{min-height:22px;color:#b42335;font-size:13px}.links{text-align:center;color:#777487;font-size:13px}.links a{color:#6842b4;font-weight:700;text-decoration:none}.links a:hover{text-decoration:underline}@media(max-width:680px){body{padding:12px}.shell{max-width:460px;min-height:0;grid-template-columns:1fr}.visual{padding:25px 28px}.visual h1{font-size:30px;margin:25px 0 8px}.visual p{margin-bottom:0}.form{padding:29px 28px 35px}}
+    </style>
+</head>
+<body>
+<main class="shell">
+    <section class="visual"><a class="brand" href="/">Mini<span>Shop</span></a><div><h1>Make room for everyday favorites.</h1><p>Create a customer account to shop, save your cart, and follow your orders.</p></div><small>Thoughtful finds for everyday living.</small></section>
+    <form class="form" id="registerForm">
+        <span class="tag">Customer account</span><h2>Create your account</h2><p class="intro">Join MiniShop and start exploring.</p>
+        <div class="field"><label for="name">Full name</label><input id="name" type="text" autocomplete="name" maxlength="120" required></div>
+        <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="email" maxlength="254" required></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="new-password" minlength="8" required></div>
+        <button class="submit" id="submit" type="submit">Create account</button><p class="message" id="message" role="status" aria-live="polite"></p>
+        <p class="links">Already have an account? <a href="/user/login">Sign in</a></p>
+    </form>
+</main>
+<script>
+document.getElementById('registerForm').addEventListener('submit',async event=>{event.preventDefault();const form=event.currentTarget,button=document.getElementById('submit'),message=document.getElementById('message');button.disabled=true;message.textContent='Creating your account…';try{const response=await fetch('/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('name').value.trim(),email:document.getElementById('email').value.trim(),password:document.getElementById('password').value})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.detail||data.message||'Registration failed. Check your details and try again.');message.textContent='Account created. Taking you to sign in…';location.href='/user/login'}catch(error){message.textContent=error.message;button.disabled=false}});
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiniShop - Register</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            width: 340px;
+            border-radius: 14px;
+            box-shadow: 0 5px 25px #00000012;
+        }
+        h2 { text-align: center; }
+        input, button {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 6px;
+        }
+        input { border: 1px solid #ccc; }
+        button {
+            border: none;
+            background: #222;
+            color: white;
+            cursor: pointer;
+        }
+        #message { text-align: center; font-size: 14px; }
+        a { color: #245bd6; }
+        p { text-align: center; }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h2>Create Account</h2>
+
+    <form id="registerForm">
+        <input id="name" type="text" placeholder="Full name" required>
+        <input id="email" type="email" placeholder="Email address" required>
+        <input id="password" type="password"
+               placeholder="Password (minimum 8 characters)"
+               minlength="8" required>
+        <button type="submit">Register</button>
+    </form>
+
+    <p id="message" role="status"></p>
+    <p>Already have an account? <a href="/user/login">Login</a></p>
+</div>
+
+<script>
+    document.getElementById('registerForm').addEventListener('submit',
+        async function(event) {
+            event.preventDefault();
+
+            const message = document.getElementById('message');
+            const button = this.querySelector('button');
+
+            button.disabled = true;
+            message.textContent = 'Creating account...';
+
+            try {
+                const response = await fetch('/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: document.getElementById('name').value.trim(),
+                        email: document.getElementById('email').value.trim(),
+                        password: document.getElementById('password').value
+                    })
+                });
+
+                const data = await response.json().catch(() => ({}));
+
+                if (!response.ok) {
+                    throw new Error(data.detail || data.message ||
+                        'Registration failed. Please check your details.');
+                }
+
+                message.textContent = 'Account created! Redirecting to login...';
+                window.location.href = '/user/login';
+            } catch (error) {
+                message.textContent = error.message;
+            } finally {
+                button.disabled = false;
+            }
+        }
+    );
+</script>
+</body>
+</html>

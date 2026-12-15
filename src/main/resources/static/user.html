@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MiniShop User</title>
+
+</head>
+
+<body>
+
+<h1>MiniShop</h1>
+
+<h2>Welcome User</h2>
+
+<p>You are logged in as a USER.</p>
+
+<button onclick="window.location.href='/'">
+    Go to Products
+</button>
+
+<button onclick="logout()">
+    Logout
+</button>
+
+
+<script>
+
+     async function logout() {
+        try {
+            const response = await fetch('/api/auth/logout', {
+                method: 'POST',
+                credentials: 'same-origin'
+            });
+
+            if (!response.ok) {
+                throw new Error('Logout failed');
+            }
+
+            window.location.href = '/user/login';
+        } catch (error) {
+            alert('Unable to logout. Please try again.');
+        }
+    }
+
+</script>
+
+</body>
+
+</html>
